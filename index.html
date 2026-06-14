@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SP Activa Service Point | Two-Wheeler Repair & Spare Parts, Ambala Cantt</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --paper: #f6f1e7;
+    --steel: #3a4750;
+    --rust: #c1502e;
+    --safety: #f0a500;
+    --line: #d9cfba;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Oswald', 'Inter', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  /* ===== NAV ===== */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: 4px solid var(--safety);
+  }
+
+  .nav-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+  }
+
+  .logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo span { color: var(--safety); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+  }
+
+  nav a {
+    color: var(--paper);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  nav a:hover, nav a:focus { color: var(--safety); }
+
+  .nav-call {
+    background: var(--rust);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--steel) 0%, #2a3338 100%);
+    color: var(--paper);
+    padding: 80px 20px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(240,165,0,0.04) 0px, rgba(240,165,0,0.04) 2px, transparent 2px, transparent 40px);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--safety);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 14px;
+    border-radius: 3px;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 .accent { color: var(--safety); }
+
+  .hero p {
+    max-width: 560px;
+    font-size: 1.1rem;
+    color: #d8dde0;
+    margin-bottom: 30px;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn:hover { transform: translateY(-2px); }
+
+  .btn-primary {
+    background: var(--rust);
+    color: #fff;
+  }
+  .btn-primary:hover { box-shadow: 0 6px 16px rgba(193,80,46,0.4); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--paper);
+    border: 2px solid var(--paper);
+  }
+  .btn-secondary:hover { background: var(--paper); color: var(--ink); }
+
+  /* ===== SECTION SHARED ===== */
+  section { padding: 64px 20px; }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-head {
+    margin-bottom: 36px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .section-num {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--rust);
+    border: 2px solid var(--rust);
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+  }
+
+  .section-sub {
+    color: #6b6356;
+    font-size: 1rem;
+    margin-top: -20px;
+    margin-bottom: 32px;
+    max-width: 600px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .service-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 26px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--rust);
+    transform: translateY(-3px);
+  }
+
+  .service-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--safety);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+
+  .service-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .service-card p {
+    color: #6b6356;
+    font-size: 0.95rem;
+  }
+
+  /* ===== PARTS ===== */
+  .parts-section {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .parts-section .section-sub { color: #b5ad9e; }
+
+  .parts-section .section-num {
+    color: var(--safety);
+    border-color: var(--safety);
+  }
+
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+  }
+
+  .part-card {
+    background: #2a2723;
+    border-radius: 6px;
+    padding: 22px;
+    border-top: 3px solid var(--safety);
+  }
+
+  .part-card .part-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .part-card h3 {
+    font-size: 1rem;
+    text-transform: none;
+    letter-spacing: 0;
+    margin-bottom: 6px;
+    color: #fff;
+  }
+
+  .part-card p {
+    color: #b5ad9e;
+    font-size: 0.9rem;
+  }
+
+  .parts-note {
+    margin-top: 30px;
+    padding: 18px 22px;
+    background: rgba(240,165,0,0.1);
+    border: 1px solid var(--safety);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: var(--paper);
+  }
+
+  .parts-note strong { color: var(--safety); }
+
+  /* ===== CONTACT ===== */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 30px;
+  }
+
+  @media (max-width: 760px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .contact-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 30px;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 22px;
+  }
+
+  .contact-row:last-child { margin-bottom: 0; }
+
+  .contact-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--rust);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-row h3 {
+    font-size: 0.85rem;
+    color: var(--rust);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .contact-row p, .contact-row a {
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .contact-row a:hover { color: var(--rust); }
+
+  .map-wrap {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    min-height: 320px;
+  }
+
+  .map-wrap iframe {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    border: 0;
+    display: block;
+  }
+
+  .hours-table {
+    width: 100%;
+    margin-top: 4px;
+    font-size: 1rem;
+  }
+
+  .hours-table td { padding: 4px 0; }
+  .hours-table td:last-child { text-align: right; font-weight: 600; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--ink);
+    color: #b5ad9e;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.9rem;
+    border-top: 4px solid var(--safety);
+  }
+
+  footer strong { color: var(--paper); }
+
+  /* ===== STICKY CALL BUTTON (mobile) ===== */
+  .sticky-call {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 200;
+    background: var(--rust);
+    color: #fff;
+    text-align: center;
+    padding: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 720px) {
+    nav ul { display: none; }
+    .nav-call { display: none; }
+    .sticky-call { display: block; }
+    body { padding-bottom: 56px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn:hover, .service-card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">SP <span>ACTIVA</span> Service Point</div>
+    <nav>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#parts">Spare Parts</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-call" href="tel:+919992328737">Call: 99923 28737</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Activa &amp; Two-Wheeler Specialist</span>
+    <h1>Honest repairs, <span class="accent">genuine parts</span>, no waiting around.</h1>
+    <p>SP Activa Service Point in Dalip Garh, near Guga Mari, Ambala Cantt — full servicing, repair, and spare parts for Activa, scooters, and motorcycles. Run by Rohit Kumar.</p>
+    <div class="hero-buttons">
+      <a class="btn btn-primary" href="tel:+919992328737">📞 Call Now</a>
+      <a class="btn btn-secondary" href="#contact">📍 Get Directions</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>What We Repair &amp; Service</h2>
+    </div>
+    <p class="section-sub">From a quick check-up to a full engine job — bring it in, we'll sort it.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>General Servicing</h3>
+        <p>Oil change, filter cleaning, chain &amp; brake adjustment, full tune-up for Activa and other scooters.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Engine Repair</h3>
+        <p>Engine overhaul, piston &amp; ring replacement, gearbox issues, and complete diagnostics.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔋</div>
+        <h3>Electrical &amp; Battery</h3>
+        <p>Self-start problems, wiring faults, battery check &amp; replacement, headlight and indicator repair.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛑</div>
+        <h3>Brakes &amp; Suspension</h3>
+        <p>Brake pad/shoe replacement, disc and drum service, shock absorber repair.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🛞</div>
+        <h3>Tyres &amp; Wheels</h3>
+        <p>Puncture repair, tyre replacement, wheel alignment and balancing.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🧰</div>
+        <h3>Body &amp; Accessories</h3>
+        <p>Panel fitting, mirror &amp; handle replacement, and fitting of accessories you bring or buy from us.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parts" class="parts-section">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Spare Parts Available</h2>
+    </div>
+    <p class="section-sub">Genuine and quality-compatible parts for Activa and other popular scooters/bikes — over the counter or fitted on the spot.</p>
+    <div class="parts-grid">
+      <div class="part-card">
+        <span class="part-icon">🛢️</span>
+        <h3>Engine Oil &amp; Filters</h3>
+        <p>All grades of engine oil, oil filters, air filters.</p>
+      </div>
+      <div class="part-card">
+        <span class="part-icon">🔋</span>
+        <h3>Batteries</h3>
+        <p>Branded batteries for Activa &amp; other scooters.</p>
+      </div>
+      <div class="part-card">
+        <span class="part-icon">💡</span>
+        <h3>Lights &amp; Indicators</h3>
+        <p>Headlights, tail lights, indicator bulbs &amp; assemblies.</p>
+      </div>
+      <div class="part-card">
+        <span class="part-icon">🛑</span>
+        <h3>Brake Parts</h3>
+        <p>Brake shoes, pads, cables, and levers.</p>
+      </div>
+      <div class="part-card">
+        <span class="part-icon">⛓️</span>
+        <h3>Chains &amp; Belts</h3>
+        <p>Drive belts, chains, sprockets for all major models.</p>
+      </div>
+      <div class="part-card">
+        <span class="part-icon">🪞</span>
+        <h3>Body Parts</h3>
+        <p>Mirrors, handles, panels, footrests &amp; covers.</p>
+      </div>
+      <div class="part-card">
+        <span class="part-icon">🛞</span>
+        <h3>Tyres &amp; Tubes</h3>
+        <p>Tyres and tubes for scooters &amp; motorcycles.</p>
+      </div>
+      <div class="part-card">
+        <span class="part-icon">🧹</span>
+        <h3>Filters &amp; Spark Plugs</h3>
+        <p>Spark plugs, fuel filters, and other consumables.</p>
+      </div>
+    </div>
+    <div class="parts-note">
+      <strong>Don't see what you need?</strong> Call us — we can source most spare parts for Activa, scooters, and motorcycles on order.
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Visit Or Call Us</h2>
+    </div>
+    <p class="section-sub">Located in Dalip Garh, near Guga Mari, Ambala Cantt.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row">
+          <div class="contact-icon">👤</div>
+          <div>
+            <h3>OWNER</h3>
+            <p>Rohit Kumar</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h3>PHONE</h3>
+            <a href="tel:+919992328737">99923 28737</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h3>ADDRESS</h3>
+            <p>SP Activa Service Point, Dalip Garh, near Guga Mari, Ambala Cantt, Haryana</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🕒</div>
+          <div>
+            <h3>HOURS</h3>
+            <table class="hours-table">
+              <tr><td>Monday – Saturday</td><td>9:00 AM – 8:00 PM</td></tr>
+              <tr><td>Sunday</td><td>10:00 AM – 5:00 PM</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          title="Map showing location near Guga Mari, Ambala Cantt"
+          src="https://www.google.com/maps?q=Guga+Mari,+Ambala+Cantt,+Haryana&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>SP Activa Service Point</strong> · Dalip Garh, nr Guga Mari, Ambala Cantt · 99923 28737
+</footer>
+
+<a class="sticky-call" href="tel:+919992328737">📞 Call 99923 28737</a>
+
+</body>
+</html>
